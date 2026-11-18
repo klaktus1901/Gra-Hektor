@@ -4,6 +4,7 @@ extends CharacterBody3D
 @onready var camera_controler = $camera_controler
 @onready var cam = $camera_controler/Camera3D/Sketchfab_Scene
 @onready var animations = $AnimationPlayer
+@onready var ray = $camera_controler/Camera3D/RayCast3D
 
 var speed = 1.0
 
@@ -20,7 +21,7 @@ var camera_start_position: Vector3
 const bob_freq = 4.0
 const bob_amp = 0.03
 var t_bob = 0.0
-
+var gas_swiatlo = false
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func take_photo():
@@ -29,9 +30,9 @@ func take_photo():
 	await get_tree().create_timer(0.5).timeout
 	$camera_controler/Camera3D/Sketchfab_Scene/shutter.hide()
 	$camera_controler/Camera3D/Sketchfab_Scene/SpotLight3D.show()
+	$camera_controler/Camera3D/Sketchfab_Scene/SpotLight3D.light_energy = 1.0
 	$camera_controler/Camera3D/Sketchfab_Scene/SubViewport.render_target_update_mode = 1
-	await get_tree().create_timer(0.05).timeout
-	$camera_controler/Camera3D/Sketchfab_Scene/SpotLight3D.hide()
+	gas_swiatlo = true
 	await get_tree().create_timer(0.5).timeout
 	can_flash = true
 
@@ -51,12 +52,27 @@ func _input(event: InputEvent) -> void:
 			cam_equiped = false
 			can_equip = true
 			cam.hide()
+	if event.is_action_pressed("interakcja") and ray.is_colliding():
+		var collider = ray.get_collider()
+		if collider is Door:
+			collider.open_door()
 	if event.is_action_pressed("lpm") and cam_equiped and can_flash:
 		take_photo()
 
 func _ready() -> void:
 	camera_start_position = camera.position
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _process(delta: float) -> void:
+	if ray.is_colliding():
+		$camera_controler/Camera3D/ColorRect/crosshair.circle_radius = 5.0
+	else:
+		$camera_controler/Camera3D/ColorRect/crosshair.circle_radius = 2.0
+	$camera_controler/Camera3D/ColorRect/crosshair.queue_redraw()
+	if gas_swiatlo:
+		$camera_controler/Camera3D/Sketchfab_Scene/SpotLight3D.light_energy -= 1.3 * delta
+		if $camera_controler/Camera3D/Sketchfab_Scene/SpotLight3D.light_energy <= 0:
+			gas_swiatlo = false
 
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
@@ -70,7 +86,6 @@ func _physics_process(delta):
 
 	if Input.is_action_just_pressed("skok") and is_on_floor():
 		velocity.y = jump_velocity
-
 	if Input.is_action_pressed("sprint"):
 		speed = sprint_speed
 	elif Input.is_action_pressed("kucanie"):
@@ -100,7 +115,6 @@ func _physics_process(delta):
 	
 	t_bob += delta * velocity.length() * float(is_on_floor())
 	camera.position = camera_start_position + _headbob(t_bob)
-	
 	move_and_slide()
 
 func _headbob(time) -> Vector3:

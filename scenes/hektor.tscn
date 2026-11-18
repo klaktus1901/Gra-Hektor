@@ -4,17 +4,18 @@
 [ext_resource type="Texture2D" uid="uid://bnhb7qpnwgted" path="res://textures/camo_net_02/camo_net_02_D.png" id="1_oo6gr"]
 [ext_resource type="PackedScene" uid="uid://85neau1g6rh4" path="res://models/hektor/sketchfab_scene.tscn" id="2_4oifp"]
 [ext_resource type="PackedScene" uid="uid://bula3565eym6e" path="res://models/helmet/m1_steel_helmet_wnet.glb" id="3_dggev"]
+[ext_resource type="Script" uid="uid://covsvsd7l6yj7" path="res://scripts/tactical_net.gd" id="5_ql06x"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lgght"]
-cull_mode = 2
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ql06x"]
 albedo_texture = ExtResource("1_oo6gr")
-uv1_scale = Vector3(3, 3, 3)
+uv1_scale = Vector3(0.5, 0.5, 0.5)
 uv1_triplanar = true
 
-[sub_resource type="QuadMesh" id="QuadMesh_oikfc"]
-size = Vector2(1.4, 1)
-subdivide_width = 40
-subdivide_depth = 40
+[sub_resource type="PlaneMesh" id="PlaneMesh_ql06x"]
+material = SubResource("StandardMaterial3D_ql06x")
+size = Vector2(14, 10)
+subdivide_width = 30
+subdivide_depth = 30
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4oifp"]
 radius = 0.12451172
@@ -29,7 +30,7 @@ radius = 0.110839844
 height = 0.7581787
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dggev"]
-radius = 0.26660156
+radius = 0.2553711
 height = 0.9384365
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=369677241]
@@ -41,18 +42,10 @@ transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, 0, 0)
 [node name="Sketchfab_Scene2" parent="." unique_id=1333456953 instance=ExtResource("3_dggev")]
 transform = Transform3D(-0.1, 0, -1.509958e-08, 0, 0.1, 0, 1.509958e-08, 0, -0.1, 0, 2.2117124, -0.011828117)
 
-[node name="SoftBody3D" type="SoftBody3D" parent="Sketchfab_Scene2" unique_id=50240261]
-transform = Transform3D(-10, 1.509958e-06, -6.600236e-14, 0, -4.3711393e-07, -10, -1.509958e-06, -10, 4.3711393e-07, -0.2573207, 0.80651855, -0.61367166)
-material_override = SubResource("StandardMaterial3D_lgght")
-mesh = SubResource("QuadMesh_oikfc")
-collision_layer = 4
-collision_mask = 4
-total_mass = 0.01
-linear_stiffness = 1.0
-pinned_points = [777]
-attachments/0/point_index = 777
-attachments/0/spatial_attachment_path = NodePath("")
-attachments/0/offset = Vector3(0, 0, 0)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Sketchfab_Scene2" unique_id=2097236522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79216385, 0)
+mesh = SubResource("PlaneMesh_ql06x")
+script = ExtResource("5_ql06x")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1285802121]
 collision_layer = 4
@@ -77,3 +70,6 @@ shape = SubResource("CapsuleShape3D_vkqoe")
 [node name="CollisionShape3D5" type="CollisionShape3D" parent="StaticBody3D" unique_id=93994831]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0018959492, 1.5356232, -0.016706958)
 shape = SubResource("CapsuleShape3D_dggev")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1688598519]
+transform = Transform3D(1, 0, 0, 0, 0.6544923, 0.75606865, 0, -0.75606865, 0.6544923, 0, 2.9782758, 1.2149842)

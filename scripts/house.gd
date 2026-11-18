@@ -10,11 +10,15 @@ func _ready() -> void:
 		await get_tree().create_timer(randi_range(15, 60)).timeout
 		spawn_lightning()
 
+func _process(delta: float) -> void:
+	$"map/in home/CollisionShape3D3".disabled = $"map/outside home/meshs/Door1/AnimatableBody3D".open
+
 func spawn_lightning():
 	var lightning_sound = AudioStreamPlayer3D.new()
 	var lightning_light = OmniLight3D.new()
 	lightning_light.omni_range = 200
 	lightning_light.light_energy = 4.0
+	lightning_light.shadow_enabled = true
 	lightning_sound.stream = lightning_sounds.pick_random()
 	lightning_sound.max_distance = 200
 	get_tree().current_scene.add_child(lightning_sound)

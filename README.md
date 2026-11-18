@@ -82,6 +82,8 @@
 - FP arms - DJMaesen - https://sketchfab.com/3d-models/fp-arms-06ee1407117d4e5ab343becb4ee44bb6
 - Door wooden - 5MB - Mehdi Shahsavan - https://sketchfab.com/3d-models/door-wooden-5mb-6a7e720d4a394dbbbce172eab86e1a50
 - Wooden door - HASSAN - https://sketchfab.com/3d-models/wooden-door-8726b6c219a54ed585e096f267c2a35e
+- Lamps - ASHISH - https://sketchfab.com/3d-models/lamps-5287304dab85446eaa8c05c14907be49
+- Celling lamp - DDZ production - https://sketchfab.com/3d-models/celling-lamp-dee2b4b1cbc64a2bbea0d6886fa36817
 
 ### SFX
 
@@ -92,3 +94,5 @@
 
 ## Nie-autorskie elementy gry
 *Np. Jak jakiś element kodu pisałem za pomocą AI, wziąłem skądś (czego postaram się unikać), lub wziąłem jakąś mechanikę czy cokolwiek z innych projektów, wspomnę o tym tutaj.*
+
+- tactical_net.gd - Implementacja opadania siatki, zamiast softbody3d użyłem zwykłego mesha3d z planemesh który wylicza początkową symulacje materiału siatki na twarzy. Może teraz podążać za rodzicem.
