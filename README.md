@@ -94,6 +94,16 @@
 - CRT TV - Timothy Ahene - https://sketchfab.com/3d-models/crt-tv-9ba4baa106e64319a0b540cf0af5aa9e
 - Spase.io-Drawer - Fabio Orsi - https://sketchfab.com/3d-models/spaseio-drawer-e6b3f182e2764c08bb2fada58e45d66a
 - Bed - Maxmalow - https://sketchfab.com/3d-models/bed-8e77fe0f95e84ca6943e8636bc042570
+- Kitchen Appliances - Nicolai Kilstrup - https://sketchfab.com/3d-models/kitchen-appliances-0b01a398fe1649aaacd6ebdf85bf5d6c
+- Kitchen Utensils - Nicolai Kilstrup - https://sketchfab.com/3d-models/kitchen-utensils-4373130bc33c442eb5ed4a0bca818eaf
+- Royal gala apples - Lassi Kaukonen - https://sketchfab.com/3d-models/royal-gala-apples-4e5be67ad83c42a9a9f9aca3436d5e9a
+- Botella de vino vieja - Elbolillo - https://sketchfab.com/3d-models/botella-de-vino-vieja-beced54230a146f6a83012d2dbc4f490
+- ambientCG Preview-3D Bread 003 - struffelproductions - https://sketchfab.com/3d-models/ambientcg-preview-3d-bread-003-c13555900d7f413bad3caec2086d3874
+- Photorealistic Bathtub - Igrium - https://sketchfab.com/3d-models/photorealistic-bathtub-ba60ba7d0a4a4b6899021741f450395b
+- Dirty Toilet - Shedmon - https://sketchfab.com/3d-models/dirty-toilet-389d5427a1f344c4aa4883ec5a6aaf05
+- Sink - lagesnpiet - https://sketchfab.com/3d-models/sink-a278d63585494921906ab3500c421ff7
+- Kitchen Cabinet Library_11_MB - Mehdi Shahsavan - https://sketchfab.com/3d-models/kitchen-cabinet-library-11-mb-d02a064357e748f88851d609647c278e
+
 
 ### SFX
 
