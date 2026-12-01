@@ -84,6 +84,16 @@
 - Wooden door - HASSAN - https://sketchfab.com/3d-models/wooden-door-8726b6c219a54ed585e096f267c2a35e
 - Lamps - ASHISH - https://sketchfab.com/3d-models/lamps-5287304dab85446eaa8c05c14907be49
 - Celling lamp - DDZ production - https://sketchfab.com/3d-models/celling-lamp-dee2b4b1cbc64a2bbea0d6886fa36817
+- Couch - victorberdugo1 - https://sketchfab.com/3d-models/couch-20865e74c69a4a77b0fa81bc8d852906
+- Book Shelf - local.yany - https://sketchfab.com/3d-models/book-shelf-ec4e2c551dc74f20a96c6e49e463037f
+- Haunted Piano - local.yany - https://sketchfab.com/3d-models/haunted-piano-d9b87497cfa941cca3507a5d739e18a3
+- Jack Daniels-whiskey - smakologg - https://sketchfab.com/3d-models/jack-daniels-whiskey-alcohol-by-smakologg-c6767ab4ce0b4a5897f3f74b58175654
+- Rustic chair - Araon - https://sketchfab.com/3d-models/rustic-chair-77afa26a76614fc2b8ed845024af0b58
+- Leather shoes - kenprol - https://sketchfab.com/3d-models/leather-shoes-c2a5343bf18949fc8d6815034ec7f87d
+- Simple Table (Low Poly) - Berk Gedik - https://sketchfab.com/3d-models/simple-table-low-poly-847fa35fec684e9ca57f4e3f8bdc25d0
+- CRT TV - Timothy Ahene - https://sketchfab.com/3d-models/crt-tv-9ba4baa106e64319a0b540cf0af5aa9e
+- Spase.io-Drawer - Fabio Orsi - https://sketchfab.com/3d-models/spaseio-drawer-e6b3f182e2764c08bb2fada58e45d66a
+- Bed - Maxmalow - https://sketchfab.com/3d-models/bed-8e77fe0f95e84ca6943e8636bc042570
 
 ### SFX
 
