@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://mt1xf0h6hew4" path="res://models/camera/outlast_camera.glb" id="3_sv43i"]
 [ext_resource type="Texture2D" uid="uid://m6olpoy40pma" path="res://models/arms/fp_arms_1.png" id="4_4wqs5"]
 [ext_resource type="Texture2D" uid="uid://cfsqx4brdovqt" path="res://models/arms/fp_arms_2.png" id="5_dcnkp"]
+[ext_resource type="PackedScene" uid="uid://c07du1mv5or8b" path="res://scenes/music manager.tscn" id="8_smehm"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_dhytl"]
 viewport_path = NodePath("camera_controler/Camera3D/Sketchfab_Scene/SubViewport")
@@ -878,3 +879,5 @@ shape = SubResource("CapsuleShape3D_qhqgy")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=483933606]
 libraries/ = SubResource("AnimationLibrary_smehm")
+
+[node name="MusicManager" parent="." unique_id=186073867 instance=ExtResource("8_smehm")]

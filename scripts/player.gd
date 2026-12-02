@@ -56,6 +56,8 @@ func _input(event: InputEvent) -> void:
 		var collider = ray.get_collider()
 		if collider is Door:
 			collider.open_door()
+		if collider is Item:
+			collider.use()
 	if event.is_action_pressed("lpm") and cam_equiped and can_flash:
 		take_photo()
 

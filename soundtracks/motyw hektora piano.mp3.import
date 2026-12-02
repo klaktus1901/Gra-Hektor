@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dvjt5yonabshf"
+path="res://.godot/imported/motyw hektora piano.mp3-e9c9c306a11a46d0892985c818198940.mp3str"
+
+[deps]
+
+source_file="res://soundtracks/motyw hektora piano.mp3"
+dest_files=["res://.godot/imported/motyw hektora piano.mp3-e9c9c306a11a46d0892985c818198940.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

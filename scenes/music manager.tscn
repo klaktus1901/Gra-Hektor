@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c07du1mv5or8b"]
+
+[ext_resource type="Script" uid="uid://c8pb56yxk56dq" path="res://scripts/music_manager.gd" id="1_4so0o"]
+
+[node name="MusicManager" type="Node2D" unique_id=186073867]
+script = ExtResource("1_4so0o")
+
+[node name="calm" type="FmodEventEmitter2D" parent="." unique_id=891290315]
+event_name = "event:/states/basement 3/calm"
+event_guid = "{230fbad1-0542-4556-9fb2-1c72ce99da8f}"
+
+[node name="intense" type="FmodEventEmitter2D" parent="." unique_id=1575771555]
+event_name = "event:/states/basement 3/intense"
+event_guid = "{08f9987c-bd23-403e-b215-372676598c29}"
+
+[node name="action" type="FmodEventEmitter2D" parent="." unique_id=1594227903]
+event_name = "event:/states/basement 3/action"
+event_guid = "{5e92fe3e-78a8-494a-880c-1529fd92c65f}"

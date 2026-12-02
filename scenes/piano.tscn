@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bdjx2mxiln63v"]
+
+[ext_resource type="Script" uid="uid://rq8n3pkr36vk" path="res://scripts/piano.gd" id="1_mm4n4"]
+[ext_resource type="PackedScene" uid="uid://byy7u3f8x1tse" path="res://models/piano/haunted_piano.glb" id="1_vxdml"]
+[ext_resource type="AudioStream" uid="uid://dvjt5yonabshf" path="res://soundtracks/motyw hektora piano.mp3" id="3_s1p1n"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mm4n4"]
+size = Vector3(1.4159029, 2.3083897, 2.7866364)
+
+[node name="Piano" type="StaticBody3D" unique_id=906214674]
+collision_layer = 9
+collision_mask = 9
+script = ExtResource("1_mm4n4")
+
+[node name="Sketchfab_Scene" parent="." unique_id=657245568 instance=ExtResource("1_vxdml")]
+transform = Transform3D(-7.430936e-08, 0, -1.7, 0, 1.7, 0, 1.7, 0, -7.430936e-08, 0, 0, 0)
+
+[node name="CollisionShape3D17" type="CollisionShape3D" parent="." unique_id=871244382]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.057673596, 1.1188842, 0.24291217)
+shape = SubResource("BoxShape3D_mm4n4")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=718904207]
+stream = ExtResource("3_s1p1n")
+max_distance = 20.0
