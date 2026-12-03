@@ -56,7 +56,7 @@
 [ext_resource type="PackedScene" uid="uid://byy7u3f8x1tse" path="res://models/piano/haunted_piano.glb" id="54_vo3o8"]
 [ext_resource type="PackedScene" uid="uid://lnkstercq0n0" path="res://models/book shelf/book_shelf.glb" id="55_x386s"]
 [ext_resource type="PackedScene" uid="uid://cq1truwwyod3b" path="res://scenes/hektor.tscn" id="56_7o74l"]
-[ext_resource type="AudioStream" path="res://soundtracks/hektor piano.mp3" id="56_ygt0d"]
+[ext_resource type="AudioStream" uid="uid://dds1c45pnk32h" path="res://soundtracks/hektor piano.mp3" id="56_ygt0d"]
 
 [sub_resource type="Environment" id="Environment_g3eks"]
 background_mode = 2
