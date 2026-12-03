@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dds1c45pnk32h"
+path="res://.godot/imported/hektor piano.mp3-a7a4ce93268c12783d6b82a3797b2222.mp3str"
+
+[deps]
+
+source_file="res://soundtracks/hektor piano.mp3"
+dest_files=["res://.godot/imported/hektor piano.mp3-a7a4ce93268c12783d6b82a3797b2222.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
