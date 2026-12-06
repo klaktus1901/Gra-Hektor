@@ -11,7 +11,7 @@ func _ready() -> void:
 		spawn_lightning()
 
 func _process(delta: float) -> void:
-	$"map/in home/CollisionShape3D3".disabled = $"map/outside home/meshs/Door1/AnimatableBody3D".open
+	$"map/NavigationRegion3D/in home/CollisionShape3D3".disabled = $"map/outside home/meshs/Door1/AnimatableBody3D".open
 
 func spawn_lightning():
 	var lightning_sound = AudioStreamPlayer3D.new()

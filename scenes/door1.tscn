@@ -154,11 +154,13 @@ _data = {
 }
 
 [node name="Door1" type="AnimatableBody3D" unique_id=783775394]
+collision_layer = 16
+collision_mask = 16
 
 [node name="AnimatableBody3D" type="AnimatableBody3D" parent="." unique_id=1923550569]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34834573, 0, 0)
-collision_layer = 9
-collision_mask = 9
+collision_layer = 24
+collision_mask = 24
 script = ExtResource("1_cah0o")
 
 [node name="Object_2" type="MeshInstance3D" parent="AnimatableBody3D" unique_id=1651481971]
@@ -170,6 +172,8 @@ transform = Transform3D(0.27, 0, 0, 0, -1.1802075e-08, 0.27, 0, -0.27, -1.180207
 shape = SubResource("BoxShape3D_awxq6")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1490877475]
+collision_layer = 16
+collision_mask = 16
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=278330354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38761902, 0.8384094, -0.040380858)

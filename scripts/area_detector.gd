@@ -37,7 +37,7 @@ func detect_body_entered(body: Node3D, area: NodePath) -> void:
 	print("current_room: ", current_room )
 	var random_connect_room = connetions[current_room].pick_random()
 	# Zrobić mechanikę przejścia
-	$"../../CharacterBody3D".position = random_connect_room.position
+	#$"../../../CharacterBody3D".position = random_connect_room.position
 
 func detect_body_exited(body: Node3D, area: NodePath) -> void:
 	print("wyszedłem: ", body, area)

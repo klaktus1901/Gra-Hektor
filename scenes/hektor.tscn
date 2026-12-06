@@ -428,6 +428,10 @@ height = 0.7581787
 radius = 0.2553711
 height = 0.9384365
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gjxql"]
+radius = 0.26
+height = 2.3599243
+
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=369677241]
 script = ExtResource("1_dggev")
 
@@ -1113,7 +1117,14 @@ shape = SubResource("CapsuleShape3D_vkqoe")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0018959492, 1.5356232, -0.016706958)
 shape = SubResource("CapsuleShape3D_dggev")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1688598519]
-transform = Transform3D(1, 0, 0, 0, 0.6544923, 0.75606865, 0, -0.75606865, 0.6544923, 0, 2.9782758, 1.2149842)
-
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=819021309]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1788965140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0848083, 0)
+shape = SubResource("CapsuleShape3D_gjxql")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1751121583]
+path_desired_distance = 0.5
+target_desired_distance = 0.5
+radius = 0.26
+debug_enabled = true
