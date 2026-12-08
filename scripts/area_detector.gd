@@ -12,15 +12,15 @@ extends Node3D
 
 
 @onready var connetions = {
-	"entrance": [closet, corridor],
-	"closet": [entrance],
-	"corridor": [room, bathroom, bedroom_2, kitchen],
-	"bathroom": [corridor],
-	"kitchen": [corridor, bedroom],
-	"bedroom": [bedroom_2, kitchen],
-	"bedroom2": [corridor, bedroom],
-	"room": [corridor, room_2],
-	"room2": [room]
+	"entrance": [entrance, closet, corridor],
+	"closet": [closet, entrance],
+	"corridor": [corridor, room, bathroom, bedroom_2, kitchen],
+	"bathroom": [bathroom, corridor],
+	"kitchen": [kitchen, corridor, bedroom],
+	"bedroom": [bedroom, bedroom_2, kitchen],
+	"bedroom2": [bedroom_2, corridor, bedroom],
+	"room": [room, corridor, room_2],
+	"room2": [room_2, room]
 }
 
 var current_room = ""
@@ -35,9 +35,7 @@ func detect_body_entered(body: Node3D, area: NodePath) -> void:
 	print("weszłem: ", body, area)
 	current_room = str(area)
 	print("current_room: ", current_room )
-	var random_connect_room = connetions[current_room].pick_random()
-	# Zrobić mechanikę przejścia
-	#$"../../../CharacterBody3D".position = random_connect_room.position
+	$"../../../CharacterBody3D".rooms_to_ping = connetions[current_room]
 
 func detect_body_exited(body: Node3D, area: NodePath) -> void:
 	print("wyszedłem: ", body, area)

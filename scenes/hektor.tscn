@@ -738,7 +738,7 @@ _data = {
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gjxql"]
 radius = 0.26
-height = 2.3599243
+height = 2.191681
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=369677241]
 script = ExtResource("1_dggev")
@@ -1430,7 +1430,7 @@ libraries/ = SubResource("AnimationLibrary_36r8e")
 speed_scale = 0.3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1788965140]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0848083, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0006866, 0)
 shape = SubResource("CapsuleShape3D_gjxql")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1751121583]

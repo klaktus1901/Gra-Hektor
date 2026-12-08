@@ -62,16 +62,18 @@
 background_mode = 2
 sky = ExtResource("2_mhnvy")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vjb58"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7o74l"]
 emission_shape = 3
-emission_box_extents = Vector3(10, 0.5, 10)
+emission_box_extents = Vector3(20, 0.5, 15)
+collision_mode = 2
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mhnvy"]
-albedo_color = Color(0.06622318, 0.50172365, 0.99999994, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_con2f"]
+transparency = 1
+albedo_color = Color(0.66890866, 0.8067604, 0.99999815, 0.5058824)
 roughness = 0.0
 
-[sub_resource type="BoxMesh" id="BoxMesh_mhnvy"]
-material = SubResource("StandardMaterial3D_mhnvy")
+[sub_resource type="BoxMesh" id="BoxMesh_p2357"]
+material = SubResource("StandardMaterial3D_con2f")
 size = Vector3(0.01, 0.3, 0.01)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4ytvr"]
@@ -119,7 +121,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 5.033333, 8, 16),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(-1.5707964, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0.7853982, 0, 0)]
+"values": [Vector3(-1.5707964, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0.34906584, 0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -132,6 +134,34 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(0, 1.119, 5), Vector3(0, 1.119, 5), Vector3(0, 1.119, 5), Vector3(0, 1.1192884, -0.9509039)]
+}
+
+[sub_resource type="Animation" id="Animation_p2357"]
+resource_name = "music"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.34906584, 0, 0), Vector3(0.34906584, -1.5707964, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.1192884, -0.9509039), Vector3(0, 1.1192884, -0.9509039)]
 }
 
 [sub_resource type="Animation" id="Animation_7o74l"]
@@ -147,7 +177,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 3),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0.7853982, 0, 0), Vector3(-1.5707964, 0, 0)]
+"values": [Vector3(0.34906584, 0, 0), Vector3(-1.5707964, 0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -166,6 +196,7 @@ tracks/1/keys = {
 _data = {
 &"RESET": SubResource("Animation_yqeox"),
 &"intro": SubResource("Animation_vjb58"),
+&"music": SubResource("Animation_p2357"),
 &"play": SubResource("Animation_7o74l")
 }
 
@@ -1719,12 +1750,15 @@ script = ExtResource("1_yqeox")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=790639036]
 environment = SubResource("Environment_g3eks")
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1992807990]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5215607, 0)
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=77477434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.440403, 22.224411, -2.8779254)
 emitting = false
-amount = 1000
-process_material = SubResource("ParticleProcessMaterial_vjb58")
-draw_pass_1 = SubResource("BoxMesh_mhnvy")
+amount = 5000
+lifetime = 4.0
+collision_base_size = 1.0
+visibility_aabb = AABB(-10, -30, -10, 20, 20, 20)
+process_material = SubResource("ParticleProcessMaterial_7o74l")
+draw_pass_1 = SubResource("BoxMesh_p2357")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1079031366]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1.1192884, 1.9620547)
@@ -1740,22 +1774,114 @@ metadata/_edit_use_anchors_ = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2115153035]
 libraries/ = SubResource("AnimationLibrary_con2f")
 
-[node name="button" type="StaticBody3D" parent="." unique_id=699400309]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.7071067, -0.7071067, 0, 0.7071067, 0.7071067, -0.08076048, 3.9813614, -3.797609)
+[node name="przyciski" type="Node3D" parent="." unique_id=423826298]
 visible = false
+
+[node name="graj" type="StaticBody3D" parent="przyciski" unique_id=699400309]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.7071067, -0.7071067, 0, 0.7071067, 0.7071067, -0.08076048, 3.9813614, -3.797609)
 collision_layer = 0
 collision_mask = 0
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="button" unique_id=1869150867]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="przyciski/graj" unique_id=1869150867]
 mesh = SubResource("BoxMesh_4ytvr")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="button" unique_id=1543301942]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="przyciski/graj" unique_id=1543301942]
 shape = SubResource("BoxShape3D_7o74l")
 
-[node name="Label3D" type="Label3D" parent="button" unique_id=1288067392]
+[node name="Label3D" type="Label3D" parent="przyciski/graj" unique_id=1288067392]
 transform = Transform3D(1, 0, 5.9604645e-08, 0, 1, -5.9604645e-08, 0, 0, 1, -0.019378662, 0.018209815, 0.050031185)
 modulate = Color(0, 0, 0, 1)
 text = "Graj"
+font_size = 40
+outline_size = 0
+
+[node name="muzyka" type="StaticBody3D" parent="przyciski" unique_id=1434651920]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.7071067, -0.7071067, 0, 0.7071067, 0.7071067, -0.08076048, 3.2666845, -3.797609)
+collision_layer = 0
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="przyciski/muzyka" unique_id=547749737]
+mesh = SubResource("BoxMesh_4ytvr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="przyciski/muzyka" unique_id=1182018707]
+shape = SubResource("BoxShape3D_7o74l")
+
+[node name="Label3D" type="Label3D" parent="przyciski/muzyka" unique_id=1497565653]
+transform = Transform3D(1, 0, 5.9604645e-08, 0, 1, -5.9604645e-08, 0, 0, 1, -0.019378662, 0.018209815, 0.050031185)
+modulate = Color(0, 0, 0, 1)
+text = "Muzyka"
+font_size = 40
+outline_size = 0
+
+[node name="intro" type="StaticBody3D" parent="przyciski" unique_id=1276275890]
+transform = Transform3D(-4.2221952e-08, -0.49999988, -0.8660252, 1.1313338e-08, 0.8660252, -0.49999988, 0.9999999, -3.0908613e-08, -3.0908613e-08, 3.1490784, 2.4560294, -1.8207432)
+collision_layer = 0
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="przyciski/intro" unique_id=1499625375]
+mesh = SubResource("BoxMesh_4ytvr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="przyciski/intro" unique_id=2029793656]
+shape = SubResource("BoxShape3D_7o74l")
+
+[node name="Label3D" type="Label3D" parent="przyciski/intro" unique_id=1643236666]
+transform = Transform3D(1, 0, 5.9604645e-08, 0, 1, -5.9604645e-08, 0, 0, 1, -0.019378662, 0.018209815, 0.050031185)
+modulate = Color(0, 0, 0, 1)
+text = "Intro"
+font_size = 40
+outline_size = 0
+
+[node name="piwnica 1" type="StaticBody3D" parent="przyciski" unique_id=178360139]
+transform = Transform3D(-4.2221952e-08, -0.49999988, -0.8660252, 1.1313338e-08, 0.8660252, -0.49999988, 0.9999999, -3.0908613e-08, -3.0908613e-08, 3.1490784, 1.9889979, -1.8207432)
+collision_layer = 0
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="przyciski/piwnica 1" unique_id=286626135]
+mesh = SubResource("BoxMesh_4ytvr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="przyciski/piwnica 1" unique_id=1963568447]
+shape = SubResource("BoxShape3D_7o74l")
+
+[node name="Label3D" type="Label3D" parent="przyciski/piwnica 1" unique_id=103577945]
+transform = Transform3D(1, 0, 5.9604645e-08, 0, 1, -5.9604645e-08, 0, 0, 1, -0.019378662, 0.018209815, 0.050031185)
+modulate = Color(0, 0, 0, 1)
+text = "Piwnica 1"
+font_size = 40
+outline_size = 0
+
+[node name="piwnica 3" type="StaticBody3D" parent="przyciski" unique_id=397441509]
+transform = Transform3D(-4.2221952e-08, -0.49999988, -0.8660252, 1.1313338e-08, 0.8660252, -0.49999988, 0.9999999, -3.0908613e-08, -3.0908613e-08, 3.1490784, 1.9889979, -0.18081212)
+collision_layer = 0
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="przyciski/piwnica 3" unique_id=2123203469]
+mesh = SubResource("BoxMesh_4ytvr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="przyciski/piwnica 3" unique_id=111287295]
+shape = SubResource("BoxShape3D_7o74l")
+
+[node name="Label3D" type="Label3D" parent="przyciski/piwnica 3" unique_id=1731308442]
+transform = Transform3D(1, 0, 5.9604645e-08, 0, 1, -5.9604645e-08, 0, 0, 1, -0.019378662, 0.018209815, 0.050031185)
+modulate = Color(0, 0, 0, 1)
+text = "Piwnica 3"
+font_size = 40
+outline_size = 0
+
+[node name="wroc" type="StaticBody3D" parent="przyciski" unique_id=507740495]
+transform = Transform3D(-3.7855155e-08, -0.25881895, -0.9659255, 2.1855689e-08, 0.9659255, -0.25881895, 0.99999976, -3.0908613e-08, -3.090861e-08, 3.1490784, 1.0192361, -0.019156814)
+collision_layer = 0
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="przyciski/wroc" unique_id=1075924658]
+mesh = SubResource("BoxMesh_4ytvr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="przyciski/wroc" unique_id=1234062305]
+shape = SubResource("BoxShape3D_7o74l")
+
+[node name="Label3D" type="Label3D" parent="przyciski/wroc" unique_id=2117944603]
+transform = Transform3D(1, 0, 5.9604645e-08, 0, 1, -5.9604645e-08, 0, 0, 1, -0.019378662, 0.018209815, 0.050031185)
+modulate = Color(0, 0, 0, 1)
+text = "Wróć"
 font_size = 40
 outline_size = 0
 
@@ -2956,11 +3082,16 @@ shape = SubResource("BoxShape3D_67ooq")
 [node name="CharacterBody3D" parent="." unique_id=369677241 instance=ExtResource("56_7o74l")]
 transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -0.09142661, 1.9978254, -7.786795)
 
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=901330683]
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer" parent="." unique_id=270072229]
 stream = ExtResource("56_ygt0d")
 autoplay = true
 
-[connection signal="input_event" from="button" to="." method="_on_button_input_event"]
+[connection signal="input_event" from="przyciski/graj" to="." method="_on_button_input_event"]
+[connection signal="input_event" from="przyciski/muzyka" to="." method="_on_button_3_input_event"]
+[connection signal="input_event" from="przyciski/intro" to="." method="_on_intro_input_event"]
+[connection signal="input_event" from="przyciski/piwnica 1" to="." method="_on_piwnica_1_input_event"]
+[connection signal="input_event" from="przyciski/piwnica 3" to="." method="_on_piwnica_3_input_event"]
+[connection signal="input_event" from="przyciski/wroc" to="." method="_on_wroc_input_event"]
 [connection signal="body_entered" from="map/area detector/entrance" to="map/area detector" method="detect_body_entered" binds= [NodePath("entrance")]]
 [connection signal="body_exited" from="map/area detector/entrance" to="map/area detector" method="detect_body_exited" binds= [NodePath("entrance")]]
 [connection signal="body_entered" from="map/area detector/closet" to="map/area detector" method="detect_body_entered" binds= [NodePath("closet")]]
