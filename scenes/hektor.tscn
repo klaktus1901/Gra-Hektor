@@ -741,6 +741,8 @@ radius = 0.26
 height = 2.191681
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=369677241]
+collision_layer = 33
+collision_mask = 33
 script = ExtResource("1_dggev")
 
 [node name="Object_4" type="Node3D" parent="." unique_id=1527048001]
@@ -1437,7 +1439,6 @@ shape = SubResource("CapsuleShape3D_gjxql")
 path_desired_distance = 0.5
 target_desired_distance = 0.5
 radius = 0.26
-debug_enabled = true
 
 [node name="RayCast3D" type="RayCast3D" parent="." unique_id=466014844]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1.6206942, 0.14155895)

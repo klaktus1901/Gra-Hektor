@@ -3,6 +3,7 @@ extends Node3D
 var in_home = false
 var in_basement = false
 var lightning_sounds = [preload("res://sfx/lightning1.mp3"), preload("res://sfx/lightning2.mp3")]
+var in_home_state = false
 
 func _ready() -> void:
 	$GPUParticles3D.emitting = true
@@ -59,3 +60,12 @@ func _on_area_3d_body_exited(body: Node3D) -> void:
 func change_bus(bus):
 	await get_tree().create_timer(1.0).timeout
 	$AudioStreamPlayer3D.set_bus(bus)
+
+
+func _on_entrance_block_body_entered(body: Node3D) -> void:
+	if !in_home_state:
+		in_home_state = true
+		if $"map/outside home/meshs/Door1/AnimatableBody3D".open:
+			$"map/outside home/meshs/Door1/AnimatableBody3D".open_door(true)
+		$"map/outside home/meshs/Door1/AnimatableBody3D".can_open = false
+		MusicManager.start_soundtrack()

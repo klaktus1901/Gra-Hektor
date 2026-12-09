@@ -121,6 +121,8 @@ dwa={
 3d_physics/layer_3="siatka"
 3d_physics/layer_4="itemy"
 3d_physics/layer_5="kolizje drzwi"
+3d_physics/layer_6="hektor"
+3d_physics/layer_7="gracz"
 
 [physics]
 

@@ -7,7 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://mt1xf0h6hew4" path="res://models/camera/outlast_camera.glb" id="3_sv43i"]
 [ext_resource type="Texture2D" uid="uid://m6olpoy40pma" path="res://models/arms/fp_arms_1.png" id="4_4wqs5"]
 [ext_resource type="Texture2D" uid="uid://cfsqx4brdovqt" path="res://models/arms/fp_arms_2.png" id="5_dcnkp"]
-[ext_resource type="PackedScene" uid="uid://c07du1mv5or8b" path="res://scenes/music manager.tscn" id="8_smehm"]
+[ext_resource type="Script" uid="uid://dyv74iqmxvmaq" path="res://scripts/class/SoundSource.gd" id="8_ur7pv"]
+[ext_resource type="AudioStream" uid="uid://diqr8psffinqh" path="res://sfx/camera_flash.mp3" id="8_y4r1p"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_dhytl"]
 viewport_path = NodePath("camera_controler/Camera3D/Sketchfab_Scene/SubViewport")
@@ -311,8 +312,8 @@ _data = {
 }
 
 [node name="Player" type="CharacterBody3D" unique_id=1458050832]
-collision_layer = 19
-collision_mask = 19
+collision_layer = 83
+collision_mask = 83
 script = ExtResource("1_glab0")
 
 [node name="camera_controler" type="Node3D" parent="." unique_id=434925629]
@@ -874,10 +875,22 @@ transform = Transform3D(100, 0, 0, 0, 6.1232338e-15, 100, 0, -100, 6.1232338e-15
 [node name="left last" type="Marker3D" parent="camera_controler/Camera3D/Sketchfab_Scene2/Sketchfab_model/539a16fce09c4bb0adf139de37cb7aca_fbx/RootNode/root/Object_4" unique_id=401967118]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19161333, 0.16728766, -0.54644454)
 
+[node name="SoundSource" type="AudioStreamPlayer3D" parent="camera_controler/Camera3D" unique_id=1157209424]
+stream = ExtResource("8_y4r1p")
+max_distance = 6.0
+script = ExtResource("8_ur7pv")
+priority = 3
+metadata/_custom_type_script = "uid://dyv74iqmxvmaq"
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1983264935]
 shape = SubResource("CapsuleShape3D_qhqgy")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=483933606]
 libraries/ = SubResource("AnimationLibrary_smehm")
 
-[node name="MusicManager" parent="." unique_id=186073867 instance=ExtResource("8_smehm")]
+[node name="SoundSource" type="AudioStreamPlayer3D" parent="." unique_id=507839905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7660199, 0)
+max_distance = 3.0
+script = ExtResource("8_ur7pv")
+priority = 3
+metadata/_custom_type_script = "uid://dyv74iqmxvmaq"

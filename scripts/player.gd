@@ -8,6 +8,17 @@ extends CharacterBody3D
 
 var speed = 1.0
 
+var footstep_can_play = true
+var footstep_landed = false
+var footstep_sounds = [
+	preload("res://sfx/footstep1.mp3"),
+	preload("res://sfx/footstep2.mp3"),
+	preload("res://sfx/footstep3.mp3"),
+	preload("res://sfx/footstep4.mp3"),
+	preload("res://sfx/footstep5.mp3"),
+	preload("res://sfx/footstep6.mp3"),
+]
+
 var can_flash = true
 var cam_equiped = false
 var can_equip = true
@@ -28,6 +39,7 @@ func take_photo():
 	can_flash = false
 	$camera_controler/Camera3D/Sketchfab_Scene/shutter.show()
 	await get_tree().create_timer(0.5).timeout
+	$camera_controler/Camera3D/SoundSource.play_sound()
 	$camera_controler/Camera3D/Sketchfab_Scene/shutter.hide()
 	$camera_controler/Camera3D/Sketchfab_Scene/SpotLight3D.show()
 	$camera_controler/Camera3D/Sketchfab_Scene/SpotLight3D.light_energy = 1.0
@@ -88,10 +100,16 @@ func _physics_process(delta):
 
 	if Input.is_action_pressed("sprint"):
 		speed = sprint_speed
+		$SoundSource.max_distance = 10
+		$SoundSource.volume_db = 10
 	elif Input.is_action_pressed("kucanie"):
 		$CollisionShape3D.shape.height = 1.0
 		speed = crouch_speed
+		$SoundSource.max_distance = 1
+		$SoundSource.volume_db = -10
 	else:
+		$SoundSource.max_distance = 4
+		$SoundSource.volume_db = 0
 		$CollisionShape3D.shape.height = 2.0
 		speed = walk_speed
 	if Input.is_action_pressed("ppm") and cam_equiped:
@@ -116,9 +134,25 @@ func _physics_process(delta):
 	t_bob += delta * velocity.length() * float(is_on_floor())
 	camera.position = camera_start_position + _headbob(t_bob)
 	move_and_slide()
+	
+	if !footstep_landed and is_on_floor():
+		play_footstep_sound()
+	elif footstep_landed and !is_on_floor():
+		play_footstep_sound()
+	footstep_landed = is_on_floor()
+
+func play_footstep_sound():
+	$SoundSource.stream = footstep_sounds.pick_random()
+	$SoundSource.play_sound()
 
 func _headbob(time) -> Vector3:
 	var pos = Vector3.ZERO
 	pos.y = sin(time * bob_freq) * bob_amp
 	pos.x = cos(time * bob_freq / 2) * bob_amp
+	var footstep_treshold = -bob_amp + 0.002
+	if pos.y > footstep_treshold:
+		footstep_can_play = true
+	elif pos.y < footstep_treshold and footstep_can_play:
+		footstep_can_play = false
+		play_footstep_sound()
 	return pos
