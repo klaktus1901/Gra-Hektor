@@ -16,3 +16,6 @@ event_guid = "{08f9987c-bd23-403e-b215-372676598c29}"
 [node name="action" type="FmodEventEmitter2D" parent="." unique_id=1594227903]
 event_name = "event:/states/basement 3/action"
 event_guid = "{5e92fe3e-78a8-494a-880c-1529fd92c65f}"
+
+[node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=1481886206]
+bank_paths = ["res://soundtracks/banks/Master.strings.bank", "res://soundtracks/banks/Master.bank", "res://soundtracks/banks/music.bank"]

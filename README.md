@@ -116,3 +116,4 @@
 *Np. Jak jakiś element kodu pisałem za pomocą AI, wziąłem skądś (czego postaram się unikać), lub wziąłem jakąś mechanikę czy cokolwiek z innych projektów, wspomnę o tym tutaj.*
 
 - tactical_net.gd - Implementacja opadania siatki, zamiast softbody3d użyłem zwykłego mesha3d z planemesh który wylicza początkową symulacje materiału siatki na twarzy. Może teraz podążać za rodzicem.
+- Poruszanie się hektora po navigationRegion3D - Bawie sie z tym pierwszy raz, więc zrobiłem to a AI.
