@@ -11,6 +11,12 @@ var rooms_to_ping = null
 var sound_priority = 0
 var investigating_sound = false
 
+var chasing_player = false
+var chase_time_left = 0.0
+var repath_timer = 0.0
+var player_ref: Node3D = null
+var caught_player = false
+var nav_grace = 0
 var searching = false
 var search_id = 0
 var search_center = Vector3.ZERO
@@ -19,6 +25,7 @@ var search_radius = 6.0
 @onready var ray = $RayCast3D
 @onready var navigation_region = $"../map/NavigationRegion3D"
 @onready var navigation_agent = $NavigationAgent3D
+@onready var detect_cast = $ShapeCast3D
 
 
 func _ready() -> void:
@@ -48,8 +55,17 @@ func get_target_point() -> Vector3:
 		return get_random_point_in_room(rooms_to_ping.pick_random())
 	return NavigationServer3D.region_get_random_point(navigation_region.get_rid(), navigation_region.navigation_layers, true)
 
-func hear_sound(sound_position: Vector3, priority: int) -> void:
-	if in_menu or priority < sound_priority:
+func hear_sound(sound_position: Vector3, priority: int, source: Node = null) -> void:
+	if in_menu or caught_player or chasing_player:
+		return
+
+	# dźwięk wydany przez gracza (jego SoundSource lub dowolne dziecko gracza) -> gonimy gracza
+	var p = get_tree().get_first_node_in_group("player")
+	if p and source and p.is_ancestor_of(source):
+		start_player_chase(p)
+		return
+
+	if priority < sound_priority:
 		return
 	sound_priority = priority
 	investigating_sound = true
@@ -58,6 +74,7 @@ func hear_sound(sound_position: Vector3, priority: int) -> void:
 	var map = navigation_agent.get_navigation_map()
 	search_center = NavigationServer3D.map_get_closest_point(map, sound_position)
 	navigation_agent.target_position = search_center
+	nav_grace = 3
 	if priority >= 3:
 		if not chase:
 			chase = true
@@ -66,8 +83,30 @@ func hear_sound(sound_position: Vector3, priority: int) -> void:
 	else:
 		MusicManager.change_state("intense")
 
+func start_player_chase(p: Node3D) -> void:
+	player_ref = p
+	chasing_player = true
+	chase_time_left = randf_range(5.0, 10.0)
+	repath_timer = 0.0
+	investigating_sound = true
+	searching = false
+	search_id += 1
+	sound_priority = 3
+	if not chase:
+		chase = true
+		is_walking = false
+	MusicManager.change_state("action")
+
+func get_player_in_range():
+	for i in detect_cast.get_collision_count():
+		var c = detect_cast.get_collider(i)
+		if c is CharacterBody3D and c.is_in_group("player"):
+			return c
+	return null
+
 func search_area() -> void:
 	searching = true
+	MusicManager.change_state("intense")
 	search_id += 1
 	var id = search_id
 	var map = navigation_agent.get_navigation_map()
@@ -83,7 +122,6 @@ func search_area() -> void:
 			if id != search_id:
 				return
 			elapsed += get_physics_process_delta_time()
-		# rozglądanie się w miejscu
 		create_tween().tween_property(self, "rotation:y", rotation.y + randf_range(-PI, PI), 1.5)
 		await get_tree().create_timer(randf_range(1.5, 3.0)).timeout
 		if id != search_id:
@@ -117,18 +155,53 @@ func get_random_point_in_room(room: Area3D) -> Vector3:
 	return NavigationServer3D.region_get_random_point(navigation_region.get_rid(), navigation_region.navigation_layers, true)
 
 func _physics_process(delta: float) -> void:
-	if navigation_agent.is_navigation_finished():
+	if caught_player:
 		velocity = Vector3.ZERO
-		if investigating_sound:
-			end_sound_investigation()
+		return
+	var player_node = get_player_in_range()
+	if player_node:
+		caught_player = true
+		is_looking = false
+		chasing_player = false
+		searching = false
+		search_id += 1
+		velocity = Vector3.ZERO
+		$AnimationPlayer.stop()
+		var to_player = player_node.global_position - global_position
+		var target_yaw = atan2(to_player.x, to_player.z)
+		create_tween().tween_property(self, "rotation:y", rotation.y + angle_difference(rotation.y, target_yaw), 0.25)
+		player_node.catch(self)
+		return
+	if chasing_player:
+		chase_time_left -= delta
+		if chase_time_left <= 0.0 or not is_instance_valid(player_ref):
+			chasing_player = false
+			chase = false
+			is_walking = false
+			var map = navigation_agent.get_navigation_map()
+			search_center = NavigationServer3D.map_get_closest_point(map, player_ref.global_position)
+			navigation_agent.target_position = search_center
+			nav_grace = 3
+			MusicManager.change_state("intense")
+		else:
+			repath_timer -= delta
+			if repath_timer <= 0.0:
+				repath_timer = 0.2
+				navigation_agent.target_position = player_ref.global_position
+	speed = 1.25 if chase else 0.5
+	var finished = navigation_agent.is_navigation_finished() and nav_grace <= 0
+	nav_grace = maxi(nav_grace - 1, 0)
+
+	if finished:
+		velocity = Vector3.ZERO
+		if investigating_sound and not searching and not chasing_player:
+			search_area()
 	else:
 		var next_point = navigation_agent.get_next_path_position()
 		var direction = global_position.direction_to(next_point)
 		direction.y = 0.0
 		direction = direction.normalized()
-
 		velocity = direction * speed
-
 		if direction.length() > 0.01:
 			var target_angle = atan2(direction.x, direction.z)
 			rotation.y = lerp_angle(rotation.y, target_angle, turn_speed * delta)
@@ -143,15 +216,11 @@ func _physics_process(delta: float) -> void:
 			is_walking = false
 			$AnimationPlayer.play("walk")
 			$AnimationPlayer.stop()
-	elif !is_walking and !chase:
+	elif !is_walking:
 		is_walking = true
-		speed = 0.5
-		$AnimationPlayer.speed_scale = 0.3
-		$AnimationPlayer.play("walk")
-	elif !is_walking and chase:
-		is_walking = true
-		speed = 1.25
-		$AnimationPlayer.speed_scale = 0.7
-		$AnimationPlayer.play("chase")
-	if investigating_sound and not searching:
-		search_area()
+		if chase:
+			$AnimationPlayer.speed_scale = 0.7
+			$AnimationPlayer.play("chase")
+		else:
+			$AnimationPlayer.speed_scale = 0.3
+			$AnimationPlayer.play("walk")

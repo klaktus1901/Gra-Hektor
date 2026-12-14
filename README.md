@@ -117,4 +117,5 @@
 
 - tactical_net.gd - Implementacja opadania siatki, zamiast softbody3d użyłem zwykłego mesha3d z planemesh który wylicza początkową symulacje materiału siatki na twarzy. Może teraz podążać za rodzicem.
 - Poruszanie się hektora po navigationRegion3D - Bawie sie z tym pierwszy raz, więc zrobiłem to a AI.
+- Klasa nadpisująca AudioStreamPlayer3D, za pomocą której hektor może wykrywać dźwięki.
 - Inwestygacja gdy Hektor usłyszał dźwięk

@@ -19,13 +19,13 @@ var footstep_sounds = [
 	preload("res://sfx/footstep6.mp3"),
 ]
 
+var caught = false
 var can_flash = true
 var cam_equiped = false
 var can_equip = true
 var sprint_speed = 3.5
 var walk_speed = 2.0
 var crouch_speed = 1.0
-var jump_velocity = 3.0
 var camera_sensitivity = 0.0015
 var camera_start_position: Vector3
 
@@ -49,6 +49,8 @@ func take_photo():
 	can_flash = true
 
 func _input(event: InputEvent) -> void:
+	if caught:
+		return
 	if event.is_action_pressed("jeden"):
 		if !cam_equiped and can_equip:
 			can_equip = false
@@ -77,7 +79,32 @@ func _ready() -> void:
 	camera_start_position = camera.position
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+func catch(hektor):
+	if caught:
+		return
+	caught = true
+	velocity = Vector3.ZERO
+	sprint_speed = 0.0
+	walk_speed = 0.0
+	crouch_speed = 0.0
+	var target_pos = hektor.global_position + Vector3(0, 1.5, 0)
+	var dir = target_pos - camera.global_position
+	var target_yaw = atan2(-dir.x, -dir.z) - rotation.y
+	var target_pitch = atan2(dir.y, Vector2(dir.x, dir.z).length())
+	target_pitch = clamp(target_pitch, deg_to_rad(-90), deg_to_rad(90))
+	target_yaw = camera_controler.rotation.y + angle_difference(camera_controler.rotation.y, target_yaw)
+	var tween = create_tween().set_parallel(true)
+	tween.tween_property(camera_controler, "rotation:y", target_yaw, 0.25).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.tween_property(camera, "rotation:x", target_pitch, 0.25).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	await get_tree().create_timer(1.0).timeout
+	$camera_controler/Camera3D/Label.show()
+	MusicManager.end_soundtrack()
+	await get_tree().create_timer(3.0).timeout
+	get_tree().reload_current_scene()
+
 func _process(delta: float) -> void:
+	if caught:
+		return
 	if ray.is_colliding():
 		$camera_controler/Camera3D/ColorRect/crosshair.circle_radius = 5.0
 	else:
@@ -89,12 +116,16 @@ func _process(delta: float) -> void:
 			gas_swiatlo = false
 
 func _unhandled_input(event):
+	if caught:
+		return
 	if event is InputEventMouseMotion:
 		camera_controler.rotate_y(-event.relative.x * camera_sensitivity)
 		camera.rotate_x(-event.relative.y * camera_sensitivity)
 		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-90), deg_to_rad(90))
 
 func _physics_process(delta):
+	if caught:
+		return
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 

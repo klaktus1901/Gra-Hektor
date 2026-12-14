@@ -34,4 +34,4 @@ func play_sound(from_position: float = 0.0) -> void:
 	for body in _area.get_overlapping_bodies():
 		if body.has_method("hear_sound"):
 			heard_by.emit(body, global_position, priority)
-			body.hear_sound(global_position, priority)
+			body.hear_sound(global_position, priority, self)
