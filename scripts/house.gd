@@ -6,6 +6,10 @@ var lightning_sounds = [preload("res://sfx/lightning1.mp3"), preload("res://sfx/
 var in_home_state = false
 
 func _ready() -> void:
+	MusicManager.change_state("calm")
+	MusicManager.calm.volume = 0
+	MusicManager.start = false
+	MusicManager.end = false
 	$GPUParticles3D.emitting = true
 	$Player.show_info("musisz znaleźć klucz od piwnicy, tam ten stary dziad porwał twojego przyjaciela.", 8)
 	while !in_basement:

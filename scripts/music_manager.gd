@@ -29,9 +29,9 @@ func start_soundtrack():
 		calm.volume = 1.0
 		start = true
 
-func end_soundtrack():
-	end = true
-	music_transition(update_music(), false)
+func end_soundtrack(mute := true):
+	end = mute
+	music_transition(update_music(), !mute)
 
 func change_state_console(state):
 	start_soundtrack()
@@ -41,8 +41,6 @@ func change_state_console(state):
 		3: change_state("action")
 
 func change_state(state):
-	if end:
-		return
 	start_soundtrack()
 	if states.get(str(state), false):
 		return
@@ -66,7 +64,7 @@ func music_transition(event, louder):
 		while event.volume < 1:
 			if end:
 				event.volume = 0
-				break
+				return
 			event.volume += 0.01
 			await get_tree().create_timer(0.05).timeout
 			if fade_ids[event] != id:
