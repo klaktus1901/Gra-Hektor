@@ -741,6 +741,7 @@ radius = 0.26
 height = 2.191681
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dhytl"]
+radius = 0.6
 height = 2.5
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=369677241]

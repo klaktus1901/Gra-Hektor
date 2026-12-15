@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://3heq444pg3n3"]
+
+[ext_resource type="Script" uid="uid://b4jfk80pa3wf6" path="res://scripts/ending.gd" id="1_mqjok"]
+[ext_resource type="AudioStream" uid="uid://dds1c45pnk32h" path="res://soundtracks/hektor piano.mp3" id="2_fyrdv"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mqjok"]
+font_size = 20
+
+[node name="Ending" type="Node2D" unique_id=1028274429]
+script = ExtResource("1_mqjok")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=938160915]
+offset_left = -6.0
+offset_top = -11.0
+offset_right = 1923.0
+offset_bottom = 1093.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=230537761]
+offset_right = 1913.0
+offset_bottom = 1081.0
+label_settings = SubResource("LabelSettings_mqjok")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=723849547]
+stream = ExtResource("2_fyrdv")
+pitch_scale = 0.5

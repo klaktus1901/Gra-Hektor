@@ -19,6 +19,9 @@ var footstep_sounds = [
 	preload("res://sfx/footstep6.mp3"),
 ]
 
+var main_door_key = false
+var basement_key = false
+
 var caught = false
 var can_flash = true
 var cam_equiped = false
@@ -48,6 +51,11 @@ func take_photo():
 	await get_tree().create_timer(0.5).timeout
 	can_flash = true
 
+func show_info(info_text, time = 3):
+	$"camera_controler/Camera3D/show info".text = info_text
+	await get_tree().create_timer(time).timeout
+	$"camera_controler/Camera3D/show info".text = ""
+
 func _input(event: InputEvent) -> void:
 	if caught:
 		return
@@ -69,9 +77,9 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("interakcja") and ray.is_colliding():
 		var collider = ray.get_collider()
 		if collider is Door:
-			collider.open_door()
+			collider.open_door(self)
 		if collider is Item:
-			collider.use()
+			collider.use(self)
 	if event.is_action_pressed("lpm") and cam_equiped and can_flash:
 		take_photo()
 
@@ -135,12 +143,16 @@ func _physics_process(delta):
 		$SoundSource.volume_db = 10
 	elif Input.is_action_pressed("kucanie"):
 		$CollisionShape3D.shape.height = 1.0
+		$CollisionShape3D.position = Vector3(0.0, 0.5, 0.0)
+		$camera_controler.position = Vector3(0.0, 0.5, 0.0)
 		speed = crouch_speed
 		$SoundSource.max_distance = 1
 		$SoundSource.volume_db = -10
 	else:
 		$SoundSource.max_distance = 4
 		$SoundSource.volume_db = 0
+		$CollisionShape3D.position = Vector3(0.0, 1.0, 0.0)
+		$camera_controler.position = Vector3(0.0, 1.0, 0.0)
 		$CollisionShape3D.shape.height = 2.0
 		speed = walk_speed
 	if Input.is_action_pressed("ppm") and cam_equiped:

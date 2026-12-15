@@ -59,7 +59,6 @@ func hear_sound(sound_position: Vector3, priority: int, source: Node = null) -> 
 	if in_menu or caught_player or chasing_player:
 		return
 
-	# dźwięk wydany przez gracza (jego SoundSource lub dowolne dziecko gracza) -> gonimy gracza
 	var p = get_tree().get_first_node_in_group("player")
 	if p and source and p.is_ancestor_of(source):
 		start_player_chase(p)
@@ -188,7 +187,7 @@ func _physics_process(delta: float) -> void:
 			if repath_timer <= 0.0:
 				repath_timer = 0.2
 				navigation_agent.target_position = player_ref.global_position
-	speed = 1.25 if chase else 0.5
+	speed = 1.75 if chase else 0.75
 	var finished = navigation_agent.is_navigation_finished() and nav_grace <= 0
 	nav_grace = maxi(nav_grace - 1, 0)
 
@@ -208,7 +207,7 @@ func _physics_process(delta: float) -> void:
 
 	var collider = ray.get_collider()
 	if collider is Door and !collider.open:
-		collider.open_door()
+		collider.open_door(null)
 	move_and_slide()
 
 	if velocity.is_zero_approx():
@@ -219,8 +218,8 @@ func _physics_process(delta: float) -> void:
 	elif !is_walking:
 		is_walking = true
 		if chase:
-			$AnimationPlayer.speed_scale = 0.7
+			$AnimationPlayer.speed_scale = 0.8
 			$AnimationPlayer.play("chase")
 		else:
-			$AnimationPlayer.speed_scale = 0.3
+			$AnimationPlayer.speed_scale = 0.4
 			$AnimationPlayer.play("walk")

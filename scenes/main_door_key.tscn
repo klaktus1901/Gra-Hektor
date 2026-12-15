@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b33tufqf47ko8"]
+
+[ext_resource type="Script" uid="uid://bms8asng83itb" path="res://scripts/class/key.gd" id="1_gj306"]
+[ext_resource type="PackedScene" uid="uid://cxvidcg534xff" path="res://models/key1/key.glb" id="2_agpq6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gj306"]
+size = Vector3(0.29727173, 0.064941406, 0.861084)
+
+[node name="MainDoorKey" type="StaticBody3D" unique_id=611812418]
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("1_gj306")
+player_variable_name = "main_door_key"
+metadata/_custom_type_script = "uid://b1suip5nns1nd"
+
+[node name="Node3D" type="Node3D" parent="." unique_id=458856558]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, 0)
+
+[node name="Sketchfab_Scene" parent="Node3D" unique_id=1428917783 instance=ExtResource("2_agpq6")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1934375695]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 0.0035803653, 0.010009766, 0.005414797)
+shape = SubResource("BoxShape3D_gj306")

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cx80bt5ln0bho"]
+
+[ext_resource type="Script" uid="uid://bms8asng83itb" path="res://scripts/class/key.gd" id="1_370as"]
+[ext_resource type="PackedScene" uid="uid://cndvvawlmejqj" path="res://models/key2/key (1).glb" id="2_p7202"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p7202"]
+size = Vector3(0.25024414, 0.118896484, 0.65582275)
+
+[node name="BasementKey" type="StaticBody3D" unique_id=1096415441]
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("1_370as")
+player_variable_name = "basement_key"
+metadata/_custom_type_script = "uid://b1suip5nns1nd"
+
+[node name="Node3D" type="Node3D" parent="." unique_id=135587103]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, 0)
+
+[node name="Sketchfab_Scene" parent="Node3D" unique_id=176484597 instance=ExtResource("2_p7202")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1462602550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0013427734, -0.00061035156, 0.17514038)
+shape = SubResource("BoxShape3D_p7202")

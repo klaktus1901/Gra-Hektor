@@ -103,7 +103,8 @@
 - Dirty Toilet - Shedmon - https://sketchfab.com/3d-models/dirty-toilet-389d5427a1f344c4aa4883ec5a6aaf05
 - Sink - lagesnpiet - https://sketchfab.com/3d-models/sink-a278d63585494921906ab3500c421ff7
 - Kitchen Cabinet Library_11_MB - Mehdi Shahsavan - https://sketchfab.com/3d-models/kitchen-cabinet-library-11-mb-d02a064357e748f88851d609647c278e
-
+- Key - eucocker - https://sketchfab.com/3d-models/key-a4aca11a2259462f8735a60eead33962
+- Key - Mr NISHKE - https://sketchfab.com/3d-models/key-ad78fc71092849ca9cd2f264e14a8167
 
 ### SFX
 
@@ -118,4 +119,6 @@
 - tactical_net.gd - Implementacja opadania siatki, zamiast softbody3d użyłem zwykłego mesha3d z planemesh który wylicza początkową symulacje materiału siatki na twarzy. Może teraz podążać za rodzicem.
 - Poruszanie się hektora po navigationRegion3D - Bawie sie z tym pierwszy raz, więc zrobiłem to a AI.
 - Klasa nadpisująca AudioStreamPlayer3D, za pomocą której hektor może wykrywać dźwięki.
-- Inwestygacja gdy Hektor usłyszał dźwięk
+- Inwestygacja gdy Hektor usłyszał dźwięk.
+
+- Headbob i kroki synchronizujące z nimi - z poradnika.

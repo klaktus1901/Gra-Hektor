@@ -2,7 +2,7 @@ extends Item
 
 var can_use = true
 
-func use():
+func use(player):
 	if can_use:
 		$SoundSource3D.play_sound()
 		can_use = false

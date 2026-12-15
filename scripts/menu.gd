@@ -6,7 +6,7 @@ func _ready() -> void:
 	$CharacterBody3D.in_menu = true
 	$GPUParticles3D.emitting = true
 	$AnimationPlayer.play("intro")
-	$"map/outside home/meshs/Door1/AnimatableBody3D".open_door()
+	$"map/outside home/meshs/Door1/AnimatableBody3D".open_door(null)
 	await get_tree().create_timer(8.0).timeout
 	spawn_lightning(true)
 	await get_tree().create_timer(8.0).timeout

@@ -250,6 +250,9 @@ bind/59/pose = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
 [sub_resource type="LabelSettings" id="LabelSettings_pdtyi"]
 font_size = 200
 
+[sub_resource type="LabelSettings" id="LabelSettings_p11t1"]
+font_size = 80
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qhqgy"]
 radius = 0.26708984
 
@@ -320,6 +323,7 @@ collision_mask = 83
 script = ExtResource("1_glab0")
 
 [node name="camera_controler" type="Node3D" parent="." unique_id=434925629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="Camera3D" type="Camera3D" parent="camera_controler" unique_id=1550756691]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0.8, 0)
@@ -954,14 +958,22 @@ label_settings = SubResource("LabelSettings_pdtyi")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="show info" type="Label" parent="camera_controler/Camera3D" unique_id=1461524616]
+offset_top = 521.0
+offset_right = 1910.0
+offset_bottom = 1080.0
+label_settings = SubResource("LabelSettings_p11t1")
+horizontal_alignment = 1
+autowrap_mode = 3
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1983264935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_qhqgy")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=483933606]
 libraries/ = SubResource("AnimationLibrary_smehm")
 
 [node name="SoundSource" type="AudioStreamPlayer3D" parent="." unique_id=507839905]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7660199, 0)
 max_distance = 3.0
 script = ExtResource("8_ur7pv")
 priority = 3

@@ -7,6 +7,7 @@ var in_home_state = false
 
 func _ready() -> void:
 	$GPUParticles3D.emitting = true
+	$Player.show_info("musisz znaleźć klucz od piwnicy, tam ten stary dziad porwał twojego przyjaciela.", 8)
 	while !in_basement:
 		await get_tree().create_timer(randi_range(15, 60)).timeout
 		spawn_lightning()
@@ -66,6 +67,6 @@ func _on_entrance_block_body_entered(body: Node3D) -> void:
 	if !in_home_state:
 		in_home_state = true
 		if $"map/outside home/meshs/Door1/AnimatableBody3D".open:
-			$"map/outside home/meshs/Door1/AnimatableBody3D".open_door(true)
-		$"map/outside home/meshs/Door1/AnimatableBody3D".can_open = false
+			$"map/outside home/meshs/Door1/AnimatableBody3D".open_door(null, true)
+		$"map/outside home/meshs/Door1/AnimatableBody3D".blocked = true
 		MusicManager.start_soundtrack()

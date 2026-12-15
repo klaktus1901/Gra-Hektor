@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://6wx1v7iox6a3"]
+
+[ext_resource type="Script" uid="uid://c6i7ef5rxdubw" path="res://scripts/basement_door.gd" id="1_p11t1"]
+[ext_resource type="Texture2D" uid="uid://ckiqmry4gg1sp" path="res://textures/kenney_prototype-textures/PNG/Red/texture_01.png" id="2_0tnbj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8jrn1"]
+albedo_texture = ExtResource("2_0tnbj")
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_du82y"]
+material = SubResource("StandardMaterial3D_8jrn1")
+size = Vector3(0.2, 2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r6bnv"]
+size = Vector3(0.203, 2.003, 1.003)
+
+[node name="BasementDoor" type="AnimatableBody3D" unique_id=946132531]
+collision_layer = 24
+collision_mask = 24
+script = ExtResource("1_p11t1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=803629711]
+mesh = SubResource("BoxMesh_du82y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1353348054]
+shape = SubResource("BoxShape3D_r6bnv")
